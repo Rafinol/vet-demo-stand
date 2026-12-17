@@ -1,0 +1,14 @@
+# One container, no ports: the bot receives MAX updates by long polling,
+# so it runs next to other projects on the same server without conflicts.
+name: vet-demo
+services:
+  bot:
+    build: ./docker/php
+    image: vet-demo-php:latest
+    volumes: [".:/app"]
+    working_dir: /app
+    command: ["php", "bin/console", "app:poll", "--no-interaction"]
+    restart: unless-stopped
+    mem_limit: 192m
+    logging:
+      options: { max-size: "10m", max-file: "3" }

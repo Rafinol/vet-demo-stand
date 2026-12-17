@@ -1,0 +1,36 @@
+parameters:
+    env(MAX_BOT_TOKEN): ''
+    env(MAX_API_URL): 'https://platform-api2.max.ru'
+    env(MAX_CA_FILE): ''
+    env(BOT_TIMEZONE): 'Europe/Moscow'
+    env(DATABASE_PATH): 'var/demo.sqlite'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+            - '../src/Bot/Reply.php'
+            - '../src/Bot/Session.php'
+            - '../src/Bot/Demo.php'
+            - '../src/Max/Update.php'
+            - '../src/Max/MaxApiException.php'
+
+    App\Max\MaxApi:
+        arguments:
+            $token: '%env(MAX_BOT_TOKEN)%'
+            $baseUrl: '%env(MAX_API_URL)%'
+            $caFile: '%env(MAX_CA_FILE)%'
+
+    App\Bot\Store:
+        arguments:
+            $path: '%env(DATABASE_PATH)%'
+            $projectDir: '%kernel.project_dir%'
+
+    App\Bot\DemoBot:
+        arguments:
+            $timezone: '%env(BOT_TIMEZONE)%'
