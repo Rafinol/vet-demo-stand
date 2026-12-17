@@ -7,6 +7,8 @@
     "php": "^8.5",
     "ext-mbstring": "*",
     "ext-pdo_sqlite": "*",
+    "anthropic-ai/sdk": "^1.22",
+    "guzzlehttp/guzzle": "^7",
     "symfony/console": "7.4.*",
     "symfony/dotenv": "7.4.*",
     "symfony/framework-bundle": "7.4.*",

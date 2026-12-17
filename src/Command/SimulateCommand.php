@@ -30,7 +30,7 @@ final class SimulateCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $user = (string) $input->getOption('user');
-        $output->writeln('Число — нажать кнопку, другой текст — сообщение, /start — начало, exit — выход.');
+        $output->writeln('Число — нажать кнопку, другой текст — сообщение, /start — начало, exit — выход. Время двигает кнопка «⏩ +1 день».');
         $step = 0;
         $buttons = $this->show($this->bot->handle(new Update('sim:'.$user.':'.microtime(true), Update::START, $user, 'Тестовый клиент')), $output);
         while (true) {

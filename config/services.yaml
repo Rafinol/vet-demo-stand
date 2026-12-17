@@ -4,6 +4,7 @@ parameters:
     env(MAX_CA_FILE): ''
     env(BOT_TIMEZONE): 'Europe/Moscow'
     env(DATABASE_PATH): 'var/demo.sqlite'
+    env(ANTHROPIC_API_KEY): ''
 
 services:
     _defaults:
@@ -16,6 +17,8 @@ services:
             - '../src/Kernel.php'
             - '../src/Bot/Reply.php'
             - '../src/Bot/Session.php'
+            - '../src/Bot/Screens/'
+            - '../src/Ai/ReviewVerdict.php'
             - '../src/Bot/Demo.php'
             - '../src/Max/Update.php'
             - '../src/Max/MaxApiException.php'
@@ -34,3 +37,7 @@ services:
     App\Bot\DemoBot:
         arguments:
             $timezone: '%env(BOT_TIMEZONE)%'
+
+    App\Ai\Ai:
+        arguments:
+            $apiKey: '%env(ANTHROPIC_API_KEY)%'

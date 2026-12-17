@@ -42,7 +42,7 @@ packages=$(fingerprint composer.json composer.lock)
 if changed packages "$packages"; then
     need_memory "installing dependencies"
     echo "==> Installing dependencies"
-    docker compose run --rm --no-deps bot composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+    docker compose run --rm --no-deps -e COMPOSER_PROCESS_TIMEOUT=0 bot composer install --no-dev --optimize-autoloader --no-interaction --no-progress
     echo "$packages" > "$state/packages"
 fi
 
